@@ -1,0 +1,60 @@
+
+ROM used:   614/8192 (7%)
+            614/8192 (7%) including unused fragments
+
+            0.6 Average locations per line
+            5.8 Average locations per statement
+
+RAM used:   15/368 (4%) at main() level
+            22/368 (6%) worst case
+
+Stack used: 2 worst case (1 in main + 1 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  148   105 100  main.c
+   71     0   0  main.h
+  769     0   0  D:\Pic CCS5.025\PICC\Devices\16F887.h
+----- -----
+  988   105 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20   3    1             @delay_ms1
+0     17   3    1             @delay_us1
+0      9   1    0             @const620
+0      4   1    0      3  0.0  ngat_SSP
+0     33   5    0    108  1.7  SPI_init_master
+ Inline         1    125  1.3  nrf24_write_cmd
+0     45   7    3    207  2.5  nrf24_write_reg
+0     51   8    3    238  3.0  nrf24_read_reg
+ Inline         3    545  6.2  NRF24_TX
+0    166  27    4   1191  5.6  init_TX
+0    182  30    1    777  3.9  handle
+0     38   6    0    136  2.6  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               9
+    Statements              105
+    Comments                154
+    Volume (V)              4901
+    Difficulty (D)          27.7
+    Effort to implement (E) 135700
+    Time to implement (T)   2 hours, 6 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   12
+    Maintainability (MI)    104
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-00030    45  0  
+00031-007FF   565  1434  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

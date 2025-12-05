@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [robot_merc.PrjPcb]
+   Generated File[main_robot.TXT]
+   Generated File[main_robot.LDP]
+   Generated File[main_robot.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 12:10:54 CH On 11/03/2025

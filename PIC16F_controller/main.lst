@@ -1,0 +1,873 @@
+CCS PCM C Compiler, Version 5.025, 5967               28-Thg4-25 17:27
+
+               Filename:   A:\MERC2025\Code_taycamDK\main.lst
+
+               ROM used:   614 words (7%)
+                           Largest free fragment is 2048
+               RAM used:   15 (4%) at main() level
+                           22 (6%) worst case
+               Stack used: 2 locations (1 in main + 1 for interrupts)
+               Stack size: 8
+
+*
+0000:  MOVLW  02
+0001:  MOVWF  0A
+0002:  GOTO   240
+0003:  NOP
+0004:  MOVWF  7F
+0005:  SWAPF  03,W
+0006:  CLRF   03
+0007:  MOVWF  21
+0008:  MOVF   0A,W
+0009:  MOVWF  20
+000A:  CLRF   0A
+000B:  MOVF   04,W
+000C:  MOVWF  22
+000D:  MOVF   77,W
+000E:  MOVWF  23
+000F:  MOVF   78,W
+0010:  MOVWF  24
+0011:  MOVF   79,W
+0012:  MOVWF  25
+0013:  MOVF   7A,W
+0014:  MOVWF  26
+0015:  BCF    03.7
+0016:  BCF    03.5
+0017:  MOVLW  8C
+0018:  MOVWF  04
+0019:  BTFSS  00.3
+001A:  GOTO   01D
+001B:  BTFSC  0C.3
+001C:  GOTO   02E
+001D:  MOVF   22,W
+001E:  MOVWF  04
+001F:  MOVF   23,W
+0020:  MOVWF  77
+0021:  MOVF   24,W
+0022:  MOVWF  78
+0023:  MOVF   25,W
+0024:  MOVWF  79
+0025:  MOVF   26,W
+0026:  MOVWF  7A
+0027:  MOVF   20,W
+0028:  MOVWF  0A
+0029:  SWAPF  21,W
+002A:  MOVWF  03
+002B:  SWAPF  7F,F
+002C:  SWAPF  7F,W
+002D:  RETFIE
+002E:  BCF    0A.3
+002F:  BCF    0A.4
+0030:  GOTO   03A
+.................... #include <main.h> 
+.................... #include <16F887.h> 
+.................... //////////// Standard Header file for the PIC16F887 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC16F887 
+0031:  BCF    0A.0
+0032:  BCF    0A.1
+0033:  BCF    0A.2
+0034:  ADDWF  02,F
+0035:  RETLW  05
+0036:  RETLW  12
+0037:  RETLW  20
+0038:  RETLW  03
+0039:  RETLW  AA
+....................  
+.................... #list 
+....................  
+.................... #device ADC=16 
+....................  
+.................... #FUSES NOWDT                    //No Watch Dog Timer 
+.................... #FUSES NOBROWNOUT               //No brownout reset 
+.................... #FUSES NOLVP                    //No low voltage prgming, B3(PIC16) or B5(PIC18) used for I/O 
+....................  
+.................... #use delay(crystal=20000000) 
+*
+008C:  MOVLW  2E
+008D:  MOVWF  04
+008E:  BCF    03.7
+008F:  MOVF   00,W
+0090:  BTFSC  03.2
+0091:  GOTO   09F
+0092:  MOVLW  06
+0093:  MOVWF  78
+0094:  CLRF   77
+0095:  DECFSZ 77,F
+0096:  GOTO   095
+0097:  DECFSZ 78,F
+0098:  GOTO   094
+0099:  MOVLW  7B
+009A:  MOVWF  77
+009B:  DECFSZ 77,F
+009C:  GOTO   09B
+009D:  DECFSZ 00,F
+009E:  GOTO   092
+009F:  RETURN
+*
+022F:  MOVLW  03
+0230:  SUBWF  2B,F
+0231:  BTFSS  03.0
+0232:  GOTO   23D
+0233:  MOVLW  2B
+0234:  MOVWF  04
+0235:  BCF    03.7
+0236:  MOVF   00,W
+0237:  BTFSC  03.2
+0238:  GOTO   23D
+0239:  GOTO   23B
+023A:  GOTO   23B
+023B:  DECFSZ 00,F
+023C:  GOTO   23A
+023D:  BCF    0A.3
+023E:  BCF    0A.4
+023F:  GOTO   264 (RETURN)
+....................  
+.................... //-------- ----------REGISTER NEF24----------------------------------- 
+.................... #define READ_REG        0x00  // L?nh ð?c thanh ghi 
+.................... #define WRITE_REG       0x20  // L?nh ghi vào thanh ghi 
+.................... #define R_RX_PAYLOAD    0x61  // L?nh ð?c d? li?u t? RX FIFO 
+.................... #define W_TX_PAYLOAD    0xA0  // L?nh ghi d? li?u vào TX FIFO 
+.................... #define FLUSH_TX        0xE1 
+.................... #define FLUSH_RX        0xE2 
+....................  
+.................... // Các thanh ghi dia chi 
+.................... #define CONFIG          0x00   
+.................... #define EN_AA           0x01  
+.................... #define EN_RXADDR       0x02   
+.................... #define SETUP_AW        0x03   
+.................... #define SETUP_RETR      0x04   
+.................... #define RF_CH           0x05   
+.................... #define RF_SETUP        0x06   
+.................... #define STATUS          0x07  
+.................... #define OBSERVE_TX      0x08   
+.................... #define CD              0x09   
+....................  
+.................... // Ðia chi thanh ghi cho tung pipe nhan (RX) 
+.................... #define RX_ADDR_P0      0x0A  // Ð?a ch? nh?n cho pipe 0 
+.................... #define RX_ADDR_P1      0x0B  // Ð?a ch? nh?n cho pipe 1 
+.................... #define RX_ADDR_P2      0x0C  // Ð?a ch? nh?n cho pipe 2 
+.................... #define RX_ADDR_P3      0x0D  // Ð?a ch? nh?n cho pipe 3 
+.................... #define RX_ADDR_P4      0x0E  // Ð?a ch? nh?n cho pipe 4 
+.................... #define RX_ADDR_P5      0x0F  // Ð?a ch? nh?n cho pipe 5 
+....................  
+.................... // Ðia chi thanh ghi cho TX 
+.................... #define TX_ADDR         0x10  // Ð?a ch? g?i 
+....................  
+.................... // Ðo rong gói tin cho tung pipe 
+.................... #define RX_PW_P0        0x11  // Ð? r?ng gói tin cho pipe 0 
+.................... #define RX_PW_P1        0x12  // Ð? r?ng gói tin cho pipe 1 
+.................... #define RX_PW_P2        0x13  // Ð? r?ng gói tin cho pipe 2 
+.................... #define RX_PW_P3        0x14  // Ð? r?ng gói tin cho pipe 3 
+.................... #define RX_PW_P4        0x15  // Ð? r?ng gói tin cho pipe 4 
+.................... #define RX_PW_P5        0x16  // Ð? r?ng gói tin cho pipe 5 
+....................  
+.................... // Quan ly FIFO 
+.................... #define FIFO_STATUS     0x17  // Tr?ng thái FIFO 
+....................  
+.................... // Global Variables---------------------------- 
+.................... #define length_data  2 
+.................... const int8 address[5]={0x05,0x12,0x20,0x03,0xAA}; 
+.................... unsigned int8 data_out[length_data]; 
+....................   
+.................... #define NRF_CE   PIN_D2 
+.................... #define NRF_CNS  PIN_D3 
+....................  
+.................... #define L_trai PIN_D4 
+.................... #define L_phai PIN_D5 
+.................... #define L_tren PIN_D6 
+.................... #define L_duoi PIN_D7 
+....................  
+.................... #define R_duoi PIN_B0 
+.................... #define R_tren PIN_B1 
+.................... #define R_trai PIN_B2 
+.................... #define R_phai PIN_B3 
+....................  
+....................  
+....................  
+....................  
+....................  
+.................... #INT_SSP 
+.................... void ngat_SSP(){ 
+....................  
+*
+003A:  BCF    0C.3
+003B:  BCF    0A.3
+003C:  BCF    0A.4
+003D:  GOTO   01D
+.................... } 
+.................... void SPI_init_master(){ 
+.................... set_tris_c(0x10); 
+003E:  MOVLW  10
+003F:  BSF    03.5
+0040:  MOVWF  07
+0041:  BCF    03.5
+0042:  MOVWF  29
+.................... setup_spi(SPI_MASTER|SPI_L_TO_H|SPI_XMIT_L_TO_H|SPI_CLK_DIV_16|SPI_SAMPLE_AT_MIDDLE); 
+0043:  BCF    14.5
+0044:  BCF    29.5
+0045:  MOVF   29,W
+0046:  BSF    03.5
+0047:  MOVWF  07
+0048:  BCF    03.5
+0049:  BSF    29.4
+004A:  MOVF   29,W
+004B:  BSF    03.5
+004C:  MOVWF  07
+004D:  BCF    03.5
+004E:  BCF    29.3
+004F:  MOVF   29,W
+0050:  BSF    03.5
+0051:  MOVWF  07
+0052:  MOVLW  21
+0053:  BCF    03.5
+0054:  MOVWF  14
+0055:  MOVLW  40
+0056:  BSF    03.5
+0057:  MOVWF  14
+.................... enable_interrupts(INT_SSP); 
+0058:  BSF    0C.3
+.................... output_high(NRF_CNS); 
+0059:  BCF    08.3
+005A:  BCF    03.5
+005B:  BSF    08.3
+005C:  BCF    0A.3
+005D:  BCF    0A.4
+005E:  GOTO   257 (RETURN)
+.................... } 
+.................... //--------interface NRF24----------------- 
+.................... void nrf24_write_cmd(unsigned int8 reg){ 
+.................... output_low(NRF_CNS); 
+*
+01C8:  BSF    03.5
+01C9:  BCF    08.3
+01CA:  BCF    03.5
+01CB:  BCF    08.3
+.................... delay_us(10); 
+01CC:  MOVLW  10
+01CD:  MOVWF  77
+01CE:  DECFSZ 77,F
+01CF:  GOTO   1CE
+01D0:  NOP
+.................... spi_write(reg); 
+01D1:  MOVF   2D,W
+01D2:  MOVWF  13
+01D3:  BSF    03.5
+01D4:  RRF    14,W
+01D5:  BTFSS  03.0
+01D6:  GOTO   1D4
+.................... delay_us(10); 
+01D7:  MOVLW  10
+01D8:  MOVWF  77
+01D9:  DECFSZ 77,F
+01DA:  GOTO   1D9
+01DB:  NOP
+.................... output_high(NRF_CNS); 
+01DC:  BCF    08.3
+01DD:  BCF    03.5
+01DE:  BSF    08.3
+.................... delay_us(20); 
+01DF:  MOVLW  20
+01E0:  MOVWF  77
+01E1:  DECFSZ 77,F
+01E2:  GOTO   1E1
+01E3:  GOTO   1E4
+01E4:  NOP
+.................... } 
+....................  
+.................... void nrf24_write_reg(unsigned int8 reg, unsigned int8 data){ 
+.................... output_low(NRF_CNS); 
+*
+005F:  BSF    03.5
+0060:  BCF    08.3
+0061:  BCF    03.5
+0062:  BCF    08.3
+.................... delay_us(10); 
+0063:  MOVLW  10
+0064:  MOVWF  77
+0065:  DECFSZ 77,F
+0066:  GOTO   065
+0067:  NOP
+.................... spi_write(WRITE_REG | reg); 
+0068:  MOVF   2E,W
+0069:  IORLW  20
+006A:  MOVWF  30
+006B:  MOVF   30,W
+006C:  MOVWF  13
+006D:  BSF    03.5
+006E:  RRF    14,W
+006F:  BTFSS  03.0
+0070:  GOTO   06E
+.................... delay_us(10); 
+0071:  MOVLW  10
+0072:  MOVWF  77
+0073:  DECFSZ 77,F
+0074:  GOTO   073
+0075:  NOP
+.................... spi_write(data); 
+0076:  BCF    03.5
+0077:  MOVF   2F,W
+0078:  MOVWF  13
+0079:  BSF    03.5
+007A:  RRF    14,W
+007B:  BTFSS  03.0
+007C:  GOTO   07A
+.................... delay_us(10); 
+007D:  MOVLW  10
+007E:  MOVWF  77
+007F:  DECFSZ 77,F
+0080:  GOTO   07F
+0081:  NOP
+.................... output_high(NRF_CNS); 
+0082:  BCF    08.3
+0083:  BCF    03.5
+0084:  BSF    08.3
+.................... delay_us(20); 
+0085:  MOVLW  20
+0086:  MOVWF  77
+0087:  DECFSZ 77,F
+0088:  GOTO   087
+0089:  GOTO   08A
+008A:  NOP
+008B:  RETURN
+.................... } 
+....................  
+.................... unsigned int8 nrf24_read_reg(unsigned int8 reg){ 
+.................... unsigned int8 data; 
+.................... output_low(NRF_CNS); 
+*
+00A0:  BSF    03.5
+00A1:  BCF    08.3
+00A2:  BCF    03.5
+00A3:  BCF    08.3
+.................... delay_us(10); 
+00A4:  MOVLW  10
+00A5:  MOVWF  77
+00A6:  DECFSZ 77,F
+00A7:  GOTO   0A6
+00A8:  NOP
+.................... spi_write(READ_REG | reg); 
+00A9:  MOVF   2E,W
+00AA:  MOVWF  30
+00AB:  MOVF   30,W
+00AC:  MOVWF  13
+00AD:  BSF    03.5
+00AE:  RRF    14,W
+00AF:  BTFSS  03.0
+00B0:  GOTO   0AE
+.................... delay_us(10); 
+00B1:  MOVLW  10
+00B2:  MOVWF  77
+00B3:  DECFSZ 77,F
+00B4:  GOTO   0B3
+00B5:  NOP
+.................... data=spi_read(0xFF); 
+00B6:  BCF    03.5
+00B7:  MOVF   13,W
+00B8:  MOVLW  FF
+00B9:  MOVWF  13
+00BA:  BSF    03.5
+00BB:  RRF    14,W
+00BC:  BTFSS  03.0
+00BD:  GOTO   0BB
+00BE:  BCF    03.5
+00BF:  MOVF   13,W
+00C0:  MOVWF  2F
+.................... delay_us(10); 
+00C1:  MOVLW  10
+00C2:  MOVWF  77
+00C3:  DECFSZ 77,F
+00C4:  GOTO   0C3
+00C5:  NOP
+.................... output_high(NRF_CNS); 
+00C6:  BSF    03.5
+00C7:  BCF    08.3
+00C8:  BCF    03.5
+00C9:  BSF    08.3
+.................... delay_us(20); 
+00CA:  MOVLW  20
+00CB:  MOVWF  77
+00CC:  DECFSZ 77,F
+00CD:  GOTO   0CC
+00CE:  GOTO   0CF
+00CF:  NOP
+.................... return data; 
+00D0:  MOVF   2F,W
+00D1:  MOVWF  78
+00D2:  RETURN
+.................... } 
+.................... //--------------------------------------- 
+.................... void NRF24_TX(){ 
+.................... unsigned int8 i,j; 
+....................    do{ 
+....................    //-------------------- sending data 
+....................       output_low(NRF_CE); 
+*
+01BD:  BSF    03.5
+01BE:  BCF    08.2
+01BF:  BCF    03.5
+01C0:  BCF    08.2
+....................        
+....................       nrf24_write_reg(STATUS, 0x70); //reset status 
+01C1:  MOVLW  07
+01C2:  MOVWF  2E
+01C3:  MOVLW  70
+01C4:  MOVWF  2F
+01C5:  CALL   05F
+....................       nrf24_write_cmd(FLUSH_TX); // xoa data dem truoc dod 
+01C6:  MOVLW  E1
+01C7:  MOVWF  2D
+....................       //----------- transmit 
+....................       output_low(NRF_CNS); 
+*
+01E5:  BSF    03.5
+01E6:  BCF    08.3
+01E7:  BCF    03.5
+01E8:  BCF    08.3
+....................       delay_us(10); 
+01E9:  MOVLW  10
+01EA:  MOVWF  77
+01EB:  DECFSZ 77,F
+01EC:  GOTO   1EB
+01ED:  NOP
+....................       spi_write(W_TX_PAYLOAD); 
+01EE:  MOVF   13,W
+01EF:  MOVLW  A0
+01F0:  MOVWF  13
+01F1:  BSF    03.5
+01F2:  RRF    14,W
+01F3:  BTFSS  03.0
+01F4:  GOTO   1F2
+....................        for(i=0;i<length_data;i++){ 
+01F5:  BCF    03.5
+01F6:  CLRF   2B
+01F7:  MOVF   2B,W
+01F8:  SUBLW  01
+01F9:  BTFSS  03.0
+01FA:  GOTO   20F
+....................         delay_us(10); 
+01FB:  MOVLW  10
+01FC:  MOVWF  77
+01FD:  DECFSZ 77,F
+01FE:  GOTO   1FD
+01FF:  NOP
+....................         spi_write(data_out[i]); 
+0200:  MOVLW  27
+0201:  ADDWF  2B,W
+0202:  MOVWF  04
+0203:  BCF    03.7
+0204:  MOVF   00,W
+0205:  MOVWF  2D
+0206:  MOVF   2D,W
+0207:  MOVWF  13
+0208:  BSF    03.5
+0209:  RRF    14,W
+020A:  BTFSS  03.0
+020B:  GOTO   209
+020C:  BCF    03.5
+020D:  INCF   2B,F
+020E:  GOTO   1F7
+....................        } 
+....................       delay_us(10); 
+020F:  MOVLW  10
+0210:  MOVWF  77
+0211:  DECFSZ 77,F
+0212:  GOTO   211
+0213:  NOP
+....................       output_high(NRF_CNS); 
+0214:  BSF    03.5
+0215:  BCF    08.3
+0216:  BCF    03.5
+0217:  BSF    08.3
+....................       //--------------- 
+....................       output_high(NRF_CE); 
+0218:  BSF    03.5
+0219:  BCF    08.2
+021A:  BCF    03.5
+021B:  BSF    08.2
+....................       delay_ms(10); 
+021C:  MOVLW  0A
+021D:  MOVWF  2E
+021E:  CALL   08C
+....................       output_low(NRF_CE); 
+021F:  BSF    03.5
+0220:  BCF    08.2
+0221:  BCF    03.5
+0222:  BCF    08.2
+....................    //------------------------ end sending 
+....................       j=nrf24_read_reg(STATUS) & 0x20; 
+0223:  MOVLW  07
+0224:  MOVWF  2E
+0225:  CALL   0A0
+0226:  MOVF   78,W
+0227:  ANDLW  20
+0228:  MOVWF  2C
+....................    } 
+....................    while(j==0); 
+0229:  MOVF   2C,F
+022A:  BTFSC  03.2
+022B:  GOTO   1BD
+.................... } 
+....................  
+.................... unsigned int8 init_TX(unsigned int8 channel,unsigned int8 payload_width) { 
+....................     unsigned int8 i; 
+....................     output_low(NRF_CE); 
+*
+00D3:  BSF    03.5
+00D4:  BCF    08.2
+00D5:  BCF    03.5
+00D6:  BCF    08.2
+....................     nrf24_write_reg(CONFIG, 0x0E); // PWR_UP, PRIM_RX = 0, CRC 2byte, EN_CRC 
+00D7:  CLRF   2E
+00D8:  MOVLW  0E
+00D9:  MOVWF  2F
+00DA:  CALL   05F
+....................     delay_ms(2); 
+00DB:  MOVLW  02
+00DC:  MOVWF  2E
+00DD:  CALL   08C
+....................     nrf24_write_reg(EN_AA, 0x01);  // bat ack p0 
+00DE:  MOVLW  01
+00DF:  MOVWF  2E
+00E0:  MOVWF  2F
+00E1:  CALL   05F
+....................     nrf24_write_reg(EN_RXADDR,0x01); 
+00E2:  MOVLW  02
+00E3:  MOVWF  2E
+00E4:  MOVLW  01
+00E5:  MOVWF  2F
+00E6:  CALL   05F
+....................      
+....................     //nrf24_write_reg(STATUS, 0x70); 
+....................     //address cho TX_ADDR 
+....................     output_low(NRF_CNS); 
+00E7:  BSF    03.5
+00E8:  BCF    08.3
+00E9:  BCF    03.5
+00EA:  BCF    08.3
+....................     delay_us(10); 
+00EB:  MOVLW  10
+00EC:  MOVWF  77
+00ED:  DECFSZ 77,F
+00EE:  GOTO   0ED
+00EF:  NOP
+....................     spi_write(WRITE_REG | TX_ADDR); 
+00F0:  MOVF   13,W
+00F1:  MOVLW  30
+00F2:  MOVWF  13
+00F3:  BSF    03.5
+00F4:  RRF    14,W
+00F5:  BTFSS  03.0
+00F6:  GOTO   0F4
+....................     for(i=0;i<5;i++) 
+00F7:  BCF    03.5
+00F8:  CLRF   2D
+00F9:  MOVF   2D,W
+00FA:  SUBLW  04
+00FB:  BTFSS  03.0
+00FC:  GOTO   10E
+....................     { 
+....................     delay_us(10); 
+00FD:  MOVLW  10
+00FE:  MOVWF  77
+00FF:  DECFSZ 77,F
+0100:  GOTO   0FF
+0101:  NOP
+....................     spi_write(address[i]); 
+0102:  MOVF   2D,W
+0103:  CALL   031
+0104:  MOVWF  2E
+0105:  MOVF   2E,W
+0106:  MOVWF  13
+0107:  BSF    03.5
+0108:  RRF    14,W
+0109:  BTFSS  03.0
+010A:  GOTO   108
+010B:  BCF    03.5
+010C:  INCF   2D,F
+010D:  GOTO   0F9
+....................     } 
+....................     delay_us(10); 
+010E:  MOVLW  10
+010F:  MOVWF  77
+0110:  DECFSZ 77,F
+0111:  GOTO   110
+0112:  NOP
+....................     output_high(NRF_CNS); 
+0113:  BSF    03.5
+0114:  BCF    08.3
+0115:  BCF    03.5
+0116:  BSF    08.3
+....................     delay_us(20); 
+0117:  MOVLW  20
+0118:  MOVWF  77
+0119:  DECFSZ 77,F
+011A:  GOTO   119
+011B:  GOTO   11C
+011C:  NOP
+....................     // address cho RX_ADDR_P0 
+....................     output_low(NRF_CNS); 
+011D:  BSF    03.5
+011E:  BCF    08.3
+011F:  BCF    03.5
+0120:  BCF    08.3
+....................     delay_us(10); 
+0121:  MOVLW  10
+0122:  MOVWF  77
+0123:  DECFSZ 77,F
+0124:  GOTO   123
+0125:  NOP
+....................     spi_write(WRITE_REG | RX_ADDR_P0); 
+0126:  MOVF   13,W
+0127:  MOVLW  2A
+0128:  MOVWF  13
+0129:  BSF    03.5
+012A:  RRF    14,W
+012B:  BTFSS  03.0
+012C:  GOTO   12A
+....................     for(i=0;i<5;i++) 
+012D:  BCF    03.5
+012E:  CLRF   2D
+012F:  MOVF   2D,W
+0130:  SUBLW  04
+0131:  BTFSS  03.0
+0132:  GOTO   144
+....................     { 
+....................     delay_us(10); 
+0133:  MOVLW  10
+0134:  MOVWF  77
+0135:  DECFSZ 77,F
+0136:  GOTO   135
+0137:  NOP
+....................     spi_write(address[i]); 
+0138:  MOVF   2D,W
+0139:  CALL   031
+013A:  MOVWF  2E
+013B:  MOVF   2E,W
+013C:  MOVWF  13
+013D:  BSF    03.5
+013E:  RRF    14,W
+013F:  BTFSS  03.0
+0140:  GOTO   13E
+0141:  BCF    03.5
+0142:  INCF   2D,F
+0143:  GOTO   12F
+....................     } 
+....................     delay_us(10); 
+0144:  MOVLW  10
+0145:  MOVWF  77
+0146:  DECFSZ 77,F
+0147:  GOTO   146
+0148:  NOP
+....................     output_high(NRF_CNS); 
+0149:  BSF    03.5
+014A:  BCF    08.3
+014B:  BCF    03.5
+014C:  BSF    08.3
+....................     delay_us(20); 
+014D:  MOVLW  20
+014E:  MOVWF  77
+014F:  DECFSZ 77,F
+0150:  GOTO   14F
+0151:  GOTO   152
+0152:  NOP
+....................      
+....................     nrf24_write_reg(SETUP_AW, 0x03); //2 3 4 5 byte can trunng khop voi thiet bi RX 
+0153:  MOVLW  03
+0154:  MOVWF  2E
+0155:  MOVWF  2F
+0156:  CALL   05F
+....................     nrf24_write_reg(SETUP_RETR, 0xAF); // tu dong truyen lai neu loi 
+0157:  MOVLW  04
+0158:  MOVWF  2E
+0159:  MOVLW  AF
+015A:  MOVWF  2F
+015B:  CALL   05F
+....................     nrf24_write_reg(RF_CH, channel);  // 0-127 channel can trunng khop voi thiet bi RX 
+015C:  MOVLW  05
+015D:  MOVWF  2E
+015E:  MOVF   2B,W
+015F:  MOVWF  2F
+0160:  CALL   05F
+....................     nrf24_write_reg(RF_SETUP, 0x07);  // 1Mbps, công suat -0dBm, co LNA 
+0161:  MOVLW  06
+0162:  MOVWF  2E
+0163:  MOVLW  07
+0164:  MOVWF  2F
+0165:  CALL   05F
+....................     nrf24_write_reg(RX_PW_P0,payload_width); 
+0166:  MOVLW  11
+0167:  MOVWF  2E
+0168:  MOVF   2C,W
+0169:  MOVWF  2F
+016A:  CALL   05F
+....................     i=nrf24_read_reg(STATUS); 
+016B:  MOVLW  07
+016C:  MOVWF  2E
+016D:  CALL   0A0
+016E:  MOVF   78,W
+016F:  MOVWF  2D
+....................     output_low(NRF_CE);   
+0170:  BSF    03.5
+0171:  BCF    08.2
+0172:  BCF    03.5
+0173:  BCF    08.2
+....................     return i; 
+0174:  MOVF   2D,W
+0175:  MOVWF  78
+0176:  BCF    0A.3
+0177:  BCF    0A.4
+0178:  GOTO   25E (RETURN)
+.................... } 
+....................  
+.................... void handle(){ 
+....................    if(input(L_tren)==0) data_out[0] = 'w'; 
+0179:  BSF    03.5
+017A:  BSF    08.6
+017B:  BCF    03.5
+017C:  BTFSC  08.6
+017D:  GOTO   181
+017E:  MOVLW  77
+017F:  MOVWF  27
+0180:  GOTO   19B
+....................    else if(input(L_duoi)==0) data_out[0] = 's'; 
+0181:  BSF    03.5
+0182:  BSF    08.7
+0183:  BCF    03.5
+0184:  BTFSC  08.7
+0185:  GOTO   189
+0186:  MOVLW  73
+0187:  MOVWF  27
+0188:  GOTO   19B
+....................    else if(input(L_trai)==0) data_out[0] = 'a'; 
+0189:  BSF    03.5
+018A:  BSF    08.4
+018B:  BCF    03.5
+018C:  BTFSC  08.4
+018D:  GOTO   191
+018E:  MOVLW  61
+018F:  MOVWF  27
+0190:  GOTO   19B
+....................    else if(input(L_phai)==0) data_out[0] = 'd'; 
+0191:  BSF    03.5
+0192:  BSF    08.5
+0193:  BCF    03.5
+0194:  BTFSC  08.5
+0195:  GOTO   199
+0196:  MOVLW  64
+0197:  MOVWF  27
+0198:  GOTO   19B
+....................    else data_out[0] = 'x'; 
+0199:  MOVLW  78
+019A:  MOVWF  27
+....................     
+....................    if(input(R_tren)==0) data_out[1] = 'w'; 
+019B:  BSF    03.5
+019C:  BSF    06.1
+019D:  BCF    03.5
+019E:  BTFSC  06.1
+019F:  GOTO   1A3
+01A0:  MOVLW  77
+01A1:  MOVWF  28
+01A2:  GOTO   1BD
+....................    else if(input(R_duoi)==0) data_out[1] = 's'; 
+01A3:  BSF    03.5
+01A4:  BSF    06.0
+01A5:  BCF    03.5
+01A6:  BTFSC  06.0
+01A7:  GOTO   1AB
+01A8:  MOVLW  73
+01A9:  MOVWF  28
+01AA:  GOTO   1BD
+....................    else if(input(R_trai)==0) data_out[1] = 'a'; 
+01AB:  BSF    03.5
+01AC:  BSF    06.2
+01AD:  BCF    03.5
+01AE:  BTFSC  06.2
+01AF:  GOTO   1B3
+01B0:  MOVLW  61
+01B1:  MOVWF  28
+01B2:  GOTO   1BD
+....................    else if(input(R_phai)==0) data_out[1] = 'd'; 
+01B3:  BSF    03.5
+01B4:  BSF    06.3
+01B5:  BCF    03.5
+01B6:  BTFSC  06.3
+01B7:  GOTO   1BB
+01B8:  MOVLW  64
+01B9:  MOVWF  28
+01BA:  GOTO   1BD
+....................    else data_out[1] = 'x'; 
+01BB:  MOVLW  78
+01BC:  MOVWF  28
+....................     
+....................    NRF24_TX(); 
+*
+022C:  BCF    0A.3
+022D:  BCF    0A.4
+022E:  GOTO   261 (RETURN)
+.................... } 
+.................... void main() 
+*
+0240:  MOVF   03,W
+0241:  ANDLW  1F
+0242:  MOVWF  03
+0243:  MOVLW  FF
+0244:  MOVWF  29
+0245:  BSF    03.5
+0246:  BSF    03.6
+0247:  MOVF   09,W
+0248:  ANDLW  C0
+0249:  MOVWF  09
+024A:  BCF    03.6
+024B:  BCF    1F.4
+024C:  BCF    1F.5
+024D:  MOVLW  00
+024E:  BSF    03.6
+024F:  MOVWF  08
+0250:  BCF    03.5
+0251:  CLRF   07
+0252:  CLRF   08
+0253:  CLRF   09
+0254:  BCF    03.7
+.................... { 
+.................... SPI_init_master(); 
+0255:  BCF    03.6
+0256:  GOTO   03E
+.................... enable_interrupts(GLOBAL); 
+0257:  MOVLW  C0
+0258:  IORWF  0B,F
+.................... int8 stt; 
+.................... stt = init_TX(15,length_data); 
+0259:  MOVLW  0F
+025A:  MOVWF  2B
+025B:  MOVLW  02
+025C:  MOVWF  2C
+025D:  GOTO   0D3
+025E:  MOVF   78,W
+025F:  MOVWF  2A
+....................    while(TRUE) 
+....................    { 
+....................    handle(); 
+0260:  GOTO   179
+....................     
+....................    delay_us(200); 
+0261:  MOVLW  C8
+0262:  MOVWF  2B
+0263:  GOTO   22F
+0264:  GOTO   260
+....................    } 
+.................... } 
+0265:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2CE2   HS NOWDT PUT MCLR NOPROTECT NOCPD NOBROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

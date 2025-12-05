@@ -1,0 +1,15 @@
+Added Component: Designator=R1(bien tro 10kR 3296W-103)
+Added Component: Designator=R2(bien tro 10kR 3296W-103)
+Added Component: Designator=R5(bien tro 10kR 3296W-103)
+Added Pin To Net: NetName=5V_DL Pin=R1-1
+Added Pin To Net: NetName=NetIC1_4 Pin=R1-2
+Added Pin To Net: NetName=GND_DL Pin=R1-3
+Added Pin To Net: NetName=12V_DL1 Pin=R2-1
+Added Pin To Net: NetName=NetIC2_4 Pin=R2-2
+Added Pin To Net: NetName=GND_DL Pin=R2-3
+Added Pin To Net: NetName=12V_DL2 Pin=R5-1
+Added Pin To Net: NetName=NetIC5_4 Pin=R5-2
+Added Pin To Net: NetName=GND_DL Pin=R5-3
+Added Member To Class: ClassName=main_robot Member=Component R1 3296W-103
+Added Member To Class: ClassName=main_robot Member=Component R2 3296W-103
+Added Member To Class: ClassName=main_robot Member=Component R5 3296W-103

@@ -1,0 +1,23 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: main_robot.PcbDoc   11/03/2025  12:10:54 CH
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : main_robot.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      20mil (0.508mm)                                           Round             16        PTH        0.00inch (0.00mm)
+T2      24mil (0.599mm)                                           Round             64        PTH        0.00inch (0.00mm)
+T3      25mil (0.635mm)                                           Round             6         PTH        0.00inch (0.00mm)
+T4      30mil (0.762mm)                                           Round             174       PTH        0.00inch (0.00mm)
+T5      32mil (0.8mm)                                             Round             29        PTH        0.00inch (0.00mm)
+T6      118mil (3mm)                                              Round             4         PTH        0.00inch (0.00mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              293
+
+Two holes at same point : 1
+-----------------------
+118,118
+
+Total Processing Time (hh:mm:ss) : 00:00:00

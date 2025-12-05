@@ -1,0 +1,77 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC16F887
+CCSVerions=5.025
+Compiler=PCM
+CCSVersion=5.025
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[A:\MERC2025\Code_taycamDK\main]
+Type=4
+[mru-list]
+1=main.c
+
+[ProjectLog]
+Days=6
+D1=29-03-2025
+D1_L=14
+D1_L1=[46845]Project Opened.
+D1_L2=[47056]Started Editing.
+D1_L3=[48488]Stopped Editing.
+D1_L4=[49056]Started Editing.
+D1_L5=[49472]Stopped Editing.
+D1_L6=[51574]Started Editing.
+D1_L7=[51874]Stopped Editing.
+D1_L8=[53081]Started Editing.
+D1_L9=[53570]Stopped Editing.
+D1_L10=[54316]Started Editing.
+D1_L11=[54867]Stopped Editing.
+TotalEdit=33
+TotalDebug=0
+D1_E=29
+D1_D=0
+D1_L12=[63233]Project Closed.
+D1_L13=[63262]Project Opened.
+D1_L14=[63289]Project Closed.
+D2=15-04-2025
+D2_L=2
+D2_L1=[35000]Project Opened.
+D2_L2=[35641]Project Closed.
+D3=23-04-2025
+D3_L=7
+D3_L1=[77350]Project Opened.
+D3_L2=[77468]Started Editing.
+D3_L3=[77772]Stopped Editing.
+D3_L4=[79346]Started Editing.
+D3_L5=[79646]Stopped Editing.
+D3_L6=[82984]Started Editing.
+D3_L7=[83462]Stopped Editing.
+D4=24-04-2025
+D4_E=4
+D4_D=0
+D4_L=1
+D4_L1=[2190]Project Closed.
+D5=28-04-2025
+D5_L=5
+D5_L1=[57624]Project Opened.
+D5_L2=[57946]Project Closed.
+D5_L3=[62193]Project Opened.
+D5_L4=[63923]Project Closed.
+D5_L5=[79205]Project Opened.
+D6=29-04-2025
+D6_L=1
+D6_L1=[3317]Project Closed.
+
+[Opened Files]
+1=main.c
+2=main.h
+3=D:\Pic CCS5.025\CODE_ne\TT_CDT\SPI\master\test_master.c
+4=D:\Pic CCS5.025\CODE_ne\TT_CDT\SPI\master\test_master.h
+5=
+[main.c]
+Type=4
+[Units]
+Count=1
+1=main (main)

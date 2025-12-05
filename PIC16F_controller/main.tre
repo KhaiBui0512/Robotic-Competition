@@ -1,0 +1,25 @@
+ÀÄmain
+   ÃÄMAIN  0/38  Ram=0
+   ³  ÃÄ@cinit1  (Inline)  Ram=0
+   ³  ÃÄSPI_init_master  0/33  Ram=0
+   ³  ÃÄinit_TX  0/166  Ram=4
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄ@delay_ms1  0/20  Ram=1
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄ@const620  0/9  Ram=0
+   ³  ³  ÃÄ@const620  0/9  Ram=0
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³  ÀÄnrf24_read_reg  0/51  Ram=3
+   ³  ÃÄhandle  0/182  Ram=1
+   ³  ³  ÀÄNRF24_TX  (Inline)  Ram=3
+   ³  ³     ÃÄnrf24_write_reg  0/45  Ram=3
+   ³  ³     ÃÄnrf24_write_cmd  (Inline)  Ram=1
+   ³  ³     ÃÄ@delay_ms1  0/20  Ram=1
+   ³  ³     ÀÄnrf24_read_reg  0/51  Ram=3
+   ³  ÀÄ@delay_us1  0/17  Ram=1
+   ÀÄngat_SSP  0/4  Ram=0

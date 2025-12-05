@@ -1,0 +1,25 @@
+--cpu Cortex-M3
+"merc_robot_slave\startup_stm32f103xb.o"
+"merc_robot_slave\nrf24.o"
+"merc_robot_slave\main.o"
+"merc_robot_slave\stm32f1xx_it.o"
+"merc_robot_slave\stm32f1xx_hal_msp.o"
+"merc_robot_slave\stm32f1xx_hal_gpio_ex.o"
+"merc_robot_slave\stm32f1xx_hal_spi.o"
+"merc_robot_slave\stm32f1xx_hal.o"
+"merc_robot_slave\stm32f1xx_hal_rcc.o"
+"merc_robot_slave\stm32f1xx_hal_rcc_ex.o"
+"merc_robot_slave\stm32f1xx_hal_gpio.o"
+"merc_robot_slave\stm32f1xx_hal_dma.o"
+"merc_robot_slave\stm32f1xx_hal_cortex.o"
+"merc_robot_slave\stm32f1xx_hal_pwr.o"
+"merc_robot_slave\stm32f1xx_hal_flash.o"
+"merc_robot_slave\stm32f1xx_hal_flash_ex.o"
+"merc_robot_slave\stm32f1xx_hal_exti.o"
+"merc_robot_slave\stm32f1xx_hal_tim.o"
+"merc_robot_slave\stm32f1xx_hal_tim_ex.o"
+"merc_robot_slave\system_stm32f1xx.o"
+--strict --scatter "MERC_robot_slave\MERC_robot_slave.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "MERC_robot_slave.map" -o MERC_robot_slave\MERC_robot_slave.axf
